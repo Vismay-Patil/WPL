@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="form.css">
+    <title>Student Registration</title>
+  </head>
+  <body>
+    <header>
+      <h2 align="center">Student Registration</h2>
+    </header>
+
+    <hr />
+
+    <section align="center">
+      <form id="myForm" onsubmit="return validateForm();return false;">
+        <span id="nameError" class="error"></span>
+        Full Name:
+        <input type="text" id="name" name="name"/><br /><br />
+        
+        <span id="emailError" class="error"></span>
+        Email:
+        <input type="text" id="email" name="email"/><br /><br />
+        
+        <span id="passwordError" class="error"></span>
+        Password:
+        <input type="password" id="password" name="password"/><br /><br />
+        
+        <span id="ageError" class="error"></span>
+        Age:
+        <input type="text" id="age" name="age"/><br /><br />
+        
+        <span id="genderError" class="error"></span>
+        Gender:
+        <input type="radio" name="gender" value="male" /> Male
+        <input type="radio" name="gender" value="female" /> Female <br /><br />
+
+        Department:
+        <select>
+          <option>Computer Engineering</option>
+          <option>Information Technology</option>
+          <option>AI & DS</option>
+        </select>
+        <br /><br />
+
+        <input type="submit" onclick="antiReload()"value="Register" />
+      </form>
+    </section>
+
+    </form>
+
+<script>
+
+
+function validateForm() {
+    let isValid = true;
+
+    
+
+    // Name validation
+    const name = document.getElementById("name").value.trim();
+    if (name.length == '') {
+        alert("Name should not be blank");
+        isValid = false;
+    }
+
+    // Email validation
+    const email = document.getElementById("email").value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // For blank email
+    if (email.length == '') {
+		document.getElementById("emailError").textContent = "Email must not be blank";
+        isValid = false;
+    }
+    // For invalid email format
+    else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email address.";
+        isValid = false;
+    }
+
+    // Password validation (min 6 chars, at least 1 number & 1 letter)
+    const password = document.getElementById("password").value;
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+    if (!passwordPattern.test(password)) {
+        document.getElementById("passwordError").textContent = 
+            "Password must be at least 6 characters, include letters and numbers.";
+        isValid = false;
+    }
+
+    // Age validation (must be a number between 18 and 100)
+    const age = document.getElementById("age").value.trim();
+    if (!/^\d+$/.test(age) || age < 18 || age > 100) {
+        document.getElementById("ageError").textContent = "Enter a valid age (18-100).";
+        isValid = false;
+    }
+
+    // Gender validation (must select one)    
+    const male = document.getElementsByName("gender")[0].checked;
+    const female = document.getElementsByName("gender")[1].checked;
+    if (!male && !female) {
+        document.getElementById("genderError").textContent = "Please select a gender.";
+        isValid = false;
+    }
+
+    return isValid; // Prevent form submission if false
+
+}
+
+</script>
+
+    <footer align="center">
+      <hr />
+      <a href="index.html">Back to Home</a>
+      <p>© 2025 Campus Library Portal</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+form {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+}
+
+input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+}
+
+input[type="submit"] {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+}
+
+input:focus {
+      border-color: #4CAF50;
+      outline: none;
+}
+
+input[type="submit"]:hover {
+      background-color: #45a049;
+}
+
+input[type="checkbox"] {
+      margin-top: 15px;
+}
